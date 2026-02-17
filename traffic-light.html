@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traffic Light Simulation</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #cbb4f5, #e6d9ff);
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 40px;
+        }
+
+        h2 {
+            color: #3d246c;
+            letter-spacing: 1px;
+        }
+
+        .traffic-light {
+            width: 120px;
+            background: linear-gradient(to bottom, #e0d7ff, #b9a7f0);
+            padding: 20px 0;
+            border-radius: 25px;
+            margin: 30px auto;
+            box-shadow: 
+                0 12px 25px rgba(0, 0, 0, 0.25),
+                inset 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .light {
+            width: 65px;
+            height: 65px;
+            background-color: #555;
+            border-radius: 50%;
+            margin: 15px auto;
+            box-shadow: 
+                inset -4px -4px 8px rgba(0,0,0,0.4),
+                inset 4px 4px 8px rgba(255,255,255,0.3);
+        }
+
+        .red {
+            background: radial-gradient(circle, #ff4d4d, #b30000);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+        }
+
+        .yellow {
+            background: radial-gradient(circle, #ffe066, #d4aa00);
+            box-shadow: 0 0 20px rgba(255, 200, 0, 0.7);
+        }
+
+        .green {
+            background: radial-gradient(circle, #4dff88, #009933);
+            box-shadow: 0 0 20px rgba(0, 255, 120, 0.7);
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            background: linear-gradient(to right, #7f5af0, #5a3fcf);
+            color: white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Traffic Light Simulation</h2>
+
+    <!-- Traffic Light -->
+    <div class="traffic-light">
+        <div id="redLight" class="light"></div>
+        <div id="yellowLight" class="light"></div>
+        <div id="greenLight" class="light"></div>
+    </div>
+
+    <button onclick="changeLight()">Change Light</button>
+
+    <script>
+    let currentLight = "green";
+
+    function changeLight() {
+        document.getElementById("redLight").className = "light";
+        document.getElementById("yellowLight").className = "light";
+        document.getElementById("greenLight").className = "light";
+
+        if (currentLight === "green") {
+            document.getElementById("yellowLight").classList.add("yellow");
+            currentLight = "yellow";
+        } 
+        else if (currentLight === "yellow") {
+            document.getElementById("redLight").classList.add("red");
+            currentLight = "red";
+        } 
+        else {
+            document.getElementById("greenLight").classList.add("green");
+            currentLight = "green";
+        }
+    }
+
+    // Initial state: Green ON
+    document.getElementById("greenLight").classList.add("green");
+</script>
+
+
+</body>
+</html>
